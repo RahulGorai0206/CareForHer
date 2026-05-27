@@ -57,12 +57,28 @@ data class CycleLogEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val startDate: String,
     val endDate: String?,
+    val flowIntensity: String?,
+    val cycleType: String?,
+    val physicalSymptoms: String, // Comma-separated
+    val moods: String, // Comma-separated
+    val painLevel: Int?,
+    val discharge: String?,
+    val medications: String, // Comma-separated
+    val basalTemp: Float?,
     val notes: String
 ) {
     fun toDomain(): CycleLog = CycleLog(
         id = id,
         startDate = LocalDate.parse(startDate),
         endDate = endDate?.let(LocalDate::parse),
+        flowIntensity = flowIntensity,
+        cycleType = cycleType,
+        physicalSymptoms = physicalSymptoms.split(",").filter { it.isNotBlank() },
+        moods = moods.split(",").filter { it.isNotBlank() },
+        painLevel = painLevel,
+        discharge = discharge,
+        medications = medications.split(",").filter { it.isNotBlank() },
+        basalTemp = basalTemp,
         notes = notes
     )
 }
@@ -117,6 +133,14 @@ fun cycleLogEntityFromFirestore(id: String, data: Map<String, Any?>): CycleLogEn
         id = id.toLongOrNull() ?: stableEntityId(id),
         startDate = startDate,
         endDate = data["endDate"] as? String,
+        flowIntensity = data["flowIntensity"] as? String,
+        cycleType = data["cycleType"] as? String,
+        physicalSymptoms = (data["physicalSymptoms"] as? List<*>)?.filterIsInstance<String>()?.joinToString(",") ?: "",
+        moods = (data["moods"] as? List<*>)?.filterIsInstance<String>()?.joinToString(",") ?: "",
+        painLevel = (data["painLevel"] as? Number)?.toInt(),
+        discharge = data["discharge"] as? String,
+        medications = (data["medications"] as? List<*>)?.filterIsInstance<String>()?.joinToString(",") ?: "",
+        basalTemp = (data["basalTemp"] as? Number)?.toFloat(),
         notes = data["notes"] as? String ?: ""
     )
 }
@@ -148,6 +172,14 @@ fun CycleLog.toEntity(): CycleLogEntity = CycleLogEntity(
     id = id,
     startDate = startDate.toString(),
     endDate = endDate?.toString(),
+    flowIntensity = flowIntensity,
+    cycleType = cycleType,
+    physicalSymptoms = physicalSymptoms.joinToString(","),
+    moods = moods.joinToString(","),
+    painLevel = painLevel,
+    discharge = discharge,
+    medications = medications.joinToString(","),
+    basalTemp = basalTemp,
     notes = notes
 )
 

@@ -85,7 +85,7 @@ fun CareForHerApp(viewModel: CareViewModel = viewModel()) {
             onMoodSelected = viewModel::setMood,
             onSymptomSelected = viewModel::setSymptom,
             onSendLove = viewModel::sendLoveNote,
-            onLogCycleStart = viewModel::logCycleStart,
+            onSaveCycleLog = viewModel::saveCycleLog,
             onSignOut = viewModel::signOut,
             onCreatePairingCode = { reconnect -> viewModel.createPairingCode(reconnect) },
             onJoinPairingCode = viewModel::joinPairingCode,
@@ -108,7 +108,7 @@ private fun CareForHerScreen(
     onMoodSelected: (String) -> Unit,
     onSymptomSelected: (String) -> Unit,
     onSendLove: (String) -> Unit,
-    onLogCycleStart: () -> Unit,
+    onSaveCycleLog: (com.myapp.careforher.domain.CycleLog) -> Unit,
     onSignOut: () -> Unit,
     onCreatePairingCode: (Boolean) -> Unit,
     onJoinPairingCode: (String) -> Unit,
@@ -189,11 +189,9 @@ private fun CareForHerScreen(
                                         }
                                     }
                                     AppTab.Insights -> InsightsScreen(metrics = uiState.metrics)
-                                    AppTab.Cycle -> CycleScreen(
-                                        prediction = uiState.cyclePrediction,
-                                        symptom = uiState.symptom,
-                                        onSymptomSelected = onSymptomSelected,
-                                        onLogCycleStart = onLogCycleStart
+                                    AppTab.Cycle -> BloomPeriodTracker(
+                                        uiState = uiState,
+                                        onSaveLog = onSaveCycleLog
                                     )
                                     AppTab.Love -> LoveScreen(notes = uiState.loveNotes, onSend = onSendLove)
                                     AppTab.Settings -> SettingsScreen(
@@ -1132,7 +1130,7 @@ private fun PrivacyStrip() {
 }
 
 @Composable
-private fun TextLabel(
+fun TextLabel(
     text: String,
     modifier: Modifier = Modifier,
     size: Int = 14,
@@ -1170,7 +1168,7 @@ private fun CareForHerPreview() {
         onMoodSelected = {},
         onSymptomSelected = {},
         onSendLove = {},
-        onLogCycleStart = {},
+        onSaveCycleLog = {},
         onSignOut = {},
         onCreatePairingCode = {},
         onJoinPairingCode = {},

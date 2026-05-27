@@ -425,6 +425,14 @@ class FirebaseSyncGateway(
     private fun CycleLog.toFirestoreMap(): Map<String, Any?> = mapOf(
         "startDate" to startDate.toString(),
         "endDate" to endDate?.toString(),
+        "flowIntensity" to flowIntensity,
+        "cycleType" to cycleType,
+        "physicalSymptoms" to physicalSymptoms,
+        "moods" to moods,
+        "painLevel" to painLevel,
+        "discharge" to discharge,
+        "medications" to medications,
+        "basalTemp" to basalTemp,
         "notes" to notes
     )
 

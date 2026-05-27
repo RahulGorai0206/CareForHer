@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 2,
-    "identityHash": "12704c03cf4755b9163e3ced97fde08e",
+    "identityHash": "b0b6633eec51fab53be54d988c2132c0",
     "entities": [
       {
         "tableName": "daily_logs",
@@ -78,7 +78,7 @@
       },
       {
         "tableName": "cycle_logs",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startDate` TEXT NOT NULL, `endDate` TEXT, `notes` TEXT NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startDate` TEXT NOT NULL, `endDate` TEXT, `flowIntensity` TEXT, `cycleType` TEXT, `physicalSymptoms` TEXT NOT NULL, `moods` TEXT NOT NULL, `painLevel` INTEGER, `discharge` TEXT, `medications` TEXT NOT NULL, `basalTemp` REAL, `notes` TEXT NOT NULL)",
         "fields": [
           {
             "fieldPath": "id",
@@ -96,6 +96,49 @@
             "fieldPath": "endDate",
             "columnName": "endDate",
             "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "flowIntensity",
+            "columnName": "flowIntensity",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "cycleType",
+            "columnName": "cycleType",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "physicalSymptoms",
+            "columnName": "physicalSymptoms",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "moods",
+            "columnName": "moods",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "painLevel",
+            "columnName": "painLevel",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "discharge",
+            "columnName": "discharge",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "medications",
+            "columnName": "medications",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "basalTemp",
+            "columnName": "basalTemp",
+            "affinity": "REAL"
           },
           {
             "fieldPath": "notes",
@@ -186,7 +229,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '12704c03cf4755b9163e3ced97fde08e')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'b0b6633eec51fab53be54d988c2132c0')"
     ]
   }
 }

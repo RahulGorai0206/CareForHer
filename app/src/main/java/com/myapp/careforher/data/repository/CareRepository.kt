@@ -19,7 +19,7 @@ interface CareRepository {
     suspend fun setSymptom(date: LocalDate, symptom: String)
     suspend fun sendBuzz(date: LocalDate, taskId: String)
     suspend fun sendLoveNote(message: String, role: Role)
-    suspend fun addCycleStart(date: LocalDate)
+    suspend fun saveCycleLog(log: CycleLog)
     suspend fun saveMedicineSchedule(schedule: MedicineSchedule)
     suspend fun deleteMedicineSchedule(scheduleId: String)
 }

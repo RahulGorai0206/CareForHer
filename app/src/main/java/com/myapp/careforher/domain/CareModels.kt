@@ -53,7 +53,15 @@ data class CycleLog(
     val id: Long = 0,
     val startDate: LocalDate,
     val endDate: LocalDate?,
-    val notes: String
+    val flowIntensity: String? = null,
+    val cycleType: String? = null,
+    val physicalSymptoms: List<String> = emptyList(),
+    val moods: List<String> = emptyList(),
+    val painLevel: Int? = null,
+    val discharge: String? = null,
+    val medications: List<String> = emptyList(),
+    val basalTemp: Float? = null,
+    val notes: String = ""
 )
 
 data class LoveNote(

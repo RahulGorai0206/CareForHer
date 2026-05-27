@@ -191,9 +191,9 @@ class CareViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { repository.sendLoveNote(message, role.value) }
     }
 
-    fun logCycleStart() {
+    fun saveCycleLog(log: com.myapp.careforher.domain.CycleLog) {
         viewModelScope.launch {
-            repository.addCycleStart(today)
+            repository.saveCycleLog(log)
             CareProgressWidgetProvider.updateAll(getApplication())
         }
     }

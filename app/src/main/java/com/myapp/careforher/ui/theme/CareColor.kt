@@ -14,4 +14,15 @@ object CareColor {
     val Amber = Color(0xFFB76E23)
     val Lavender = Color(0xFFE8E3FF)
     val Border = Color(0xFFE8DCD4)
+    
+    // Bloom Period Tracker Theme Colors
+    val BloomBackground = Color(0xFFFBF4F6)
+    val BloomCardBackground = Color(0xFFFFFFFF)
+    val BloomDarkPink = Color(0xFFCF507A)
+    val BloomPink = Color(0xFFF2A4BC)
+    val BloomLightPink = Color(0xFFF8D1DF)
+    val BloomGreen = Color(0xFF74DEBE)
+    val BloomText = Color(0xFF5A3144)
+    val BloomTextMuted = Color(0xFF9E7E8B)
+    val BloomBorder = Color(0xFFF4E4EA)
 }

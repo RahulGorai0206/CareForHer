@@ -79,8 +79,7 @@ class OfflineCareRepository(
         runCatching { syncGateway.syncLoveNote(note) }
     }
 
-    override suspend fun addCycleStart(date: LocalDate) {
-        val log = CycleLog(startDate = date, endDate = null, notes = "Logged in Care for Her")
+    override suspend fun saveCycleLog(log: CycleLog) {
         dao.upsertCycleLog(log.toEntity())
         runCatching { syncGateway.syncCycleLog(log) }
     }
