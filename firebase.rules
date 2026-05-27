@@ -1,0 +1,62 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwnUser(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isDemoCouple(coupleId) {
+      return signedIn() && coupleId == ('demo_' + request.auth.uid);
+    }
+
+    function createsOwnCouple() {
+      return signedIn()
+        && request.resource.data.memberUids is list
+        && request.auth.uid in request.resource.data.memberUids;
+    }
+
+    function isCoupleMember(coupleId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/couples/$(coupleId))
+        && request.auth.uid in get(/databases/$(database)/documents/couples/$(coupleId)).data.memberUids;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwnUser(uid);
+    }
+
+    match /pairing_codes/{code} {
+      allow create: if signedIn()
+        && (
+          request.resource.data.patientUid == request.auth.uid
+          || request.resource.data.partnerUid == request.auth.uid
+        );
+      allow read: if signedIn();
+      allow update: if signedIn();
+      allow delete: if signedIn()
+        && (
+          resource.data.patientUid == request.auth.uid
+          || resource.data.partnerUid == request.auth.uid
+        );
+    }
+
+    match /couples/{coupleId} {
+      allow create: if createsOwnCouple() || isDemoCouple(coupleId);
+      allow read, delete: if isCoupleMember(coupleId) || isDemoCouple(coupleId);
+      allow update: if isCoupleMember(coupleId)
+        || isDemoCouple(coupleId)
+        || (signedIn()
+          && request.resource.data.memberUids is list
+          && request.auth.uid in request.resource.data.memberUids);
+
+      match /{document=**} {
+        allow read, write: if isCoupleMember(coupleId) || isDemoCouple(coupleId);
+      }
+    }
+  }
+}
