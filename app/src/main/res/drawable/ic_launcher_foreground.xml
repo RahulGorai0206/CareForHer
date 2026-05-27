@@ -4,7 +4,18 @@
     android:height="108dp"
     android:viewportWidth="300"
     android:viewportHeight="300">
+    <!-- Heart Base -->
     <path
         android:fillColor="#C4607E"
         android:pathData="M40,113 C40,73 68,47 102,47 C122,47 138,57 150,73 C162,57 178,47 198,47 C232,47 260,73 260,113 C260,163 222,203 150,253 C78,203 40,163 40,113 Z" />
+    
+    <!-- Heart Highlight Main -->
+    <path
+        android:fillColor="#38FFFFFF"
+        android:pathData="M 48,109 C 48,72 74,48 106,50 C 124,51 138,60 146,73 C 140,85 136,99 136,113 C 136,99 132,85 120,77 C 106,69 86,75 78,91 C 70,105 74,123 84,135 C 74,123 48,121 48,109 Z" />
+
+    <!-- Heart Highlight Dot -->
+    <path
+        android:fillColor="#24FFFFFF"
+        android:pathData="M 68,67 A 14,14 0 1,0 96,67 A 14,14 0 1,0 68,67 Z" />
 </vector>
