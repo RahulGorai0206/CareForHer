@@ -131,6 +131,7 @@ class CareViewModel(application: Application) : AndroidViewModel(application) {
         }
         viewModelScope.launch {
             MedicineReminderScheduler.ensureScheduled(getApplication())
+            com.myapp.careforher.notifications.CycleReminderScheduler.ensureScheduled(getApplication())
         }
     }
 

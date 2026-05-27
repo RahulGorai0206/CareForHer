@@ -27,6 +27,9 @@
             android:name=".notifications.MedicineReminderReceiver"
             android:exported="false" />
         <receiver
+            android:name=".notifications.CycleReminderReceiver"
+            android:exported="false" />
+        <receiver
             android:name=".widget.CareProgressWidgetProvider"
             android:exported="true">
             <intent-filter>

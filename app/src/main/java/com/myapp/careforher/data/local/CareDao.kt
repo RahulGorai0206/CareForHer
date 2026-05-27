@@ -23,6 +23,9 @@ interface CareDao {
     @Query("SELECT * FROM cycle_logs ORDER BY startDate ASC")
     fun observeCycleLogs(): Flow<List<CycleLogEntity>>
 
+    @Query("SELECT * FROM cycle_logs ORDER BY startDate ASC")
+    suspend fun getCycleLogs(): List<CycleLogEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertCycleLog(log: CycleLogEntity)
 
