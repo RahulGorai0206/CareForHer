@@ -209,7 +209,6 @@ private fun CareForHerScreen(
                                         onDeleteAllSharedData = onDeleteAllSharedData
                                     )
                                 }
-                            }
                         }
                     }
                     Box(modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)) {
