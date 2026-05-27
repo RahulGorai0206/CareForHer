@@ -48,9 +48,18 @@ exports.createPairingCode = onCall(async (request) => {
     }
   }
 
+  let hasExistingSolo = false;
   if (!coupleId) {
-    coupleRef = db.collection("couples").doc();
-    coupleId = coupleRef.id;
+    const soloRef = db.collection("couples").doc(`solo_${uid}`);
+    const soloSnap = await soloRef.get();
+    if (soloSnap.exists) {
+      coupleId = soloRef.id;
+      coupleRef = soloRef;
+      hasExistingSolo = true;
+    } else {
+      coupleRef = db.collection("couples").doc();
+      coupleId = coupleRef.id;
+    }
   }
 
   const code = makeCode();
@@ -59,6 +68,11 @@ exports.createPairingCode = onCall(async (request) => {
     if (reconnect && coupleId) {
       transaction.update(coupleRef, {
         partnerUid: uid,
+        mode: "pairing_pending",
+        updatedAt: now
+      });
+    } else if (hasExistingSolo) {
+      transaction.update(coupleRef, {
         mode: "pairing_pending",
         updatedAt: now
       });

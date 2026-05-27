@@ -118,7 +118,10 @@ class CareViewModel(application: Application) : AndroidViewModel(application) {
                         role = syncGateway.currentRole()
                     )
                     runCatching { syncGateway.registerDeviceToken() }
-                    if (paired) startRemoteMirror() else startPairingStatusListener()
+                    startRemoteMirror()
+                    if (!paired) {
+                        startPairingStatusListener()
+                    }
                     CareProgressWidgetProvider.updateAll(getApplication())
                 }
             } else {
@@ -152,6 +155,7 @@ class CareViewModel(application: Application) : AndroidViewModel(application) {
         mirrorRegistration = null
         pairingRegistration?.remove()
         pairingRegistration = null
+        viewModelScope.launch { dao.clearAll() }
         auth.signOut()
     }
 

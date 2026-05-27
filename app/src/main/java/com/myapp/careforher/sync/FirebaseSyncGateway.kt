@@ -159,6 +159,8 @@ class FirebaseSyncGateway(
         if (role != null) saveRole(role)
         if (coupleId != null) {
             savePairing(coupleId, role ?: Role.Patient, isPaired = true)
+        } else {
+            savePairing("solo_${requireUid()}", role ?: Role.Patient, isPaired = false)
         }
         
         return mapOf("name" to name, "role" to roleName, "coupleId" to coupleId, "previousCoupleId" to previousCoupleId)
@@ -381,7 +383,24 @@ class FirebaseSyncGateway(
         val existing = currentCoupleId()
         if (existing != null) return existing
 
-        error("Connect with your partner before syncing shared care data.")
+        val uid = requireUid()
+        val coupleId = "solo_$uid"
+        firestore.collection("couples")
+            .document(coupleId)
+            .set(
+                mapOf(
+                    "patientUid" to uid,
+                    "partnerUid" to null,
+                    "memberUids" to listOf(uid),
+                    "mode" to "solo",
+                    "createdAt" to System.currentTimeMillis(),
+                    "updatedAt" to System.currentTimeMillis()
+                ),
+                SetOptions.merge()
+            )
+            .await()
+        savePairing(coupleId, currentRole(), isPaired = false)
+        return coupleId
     }
 
     private suspend fun requireUid(): String {
