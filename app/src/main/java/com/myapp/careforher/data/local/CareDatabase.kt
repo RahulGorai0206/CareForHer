@@ -12,8 +12,8 @@ import androidx.room.RoomDatabase
         LoveNoteEntity::class,
         MedicineScheduleEntity::class
     ],
-    version = 2,
-    exportSchema = true
+    version = 3,
+    exportSchema = false
 )
 abstract class CareDatabase : RoomDatabase() {
     abstract fun careDao(): CareDao

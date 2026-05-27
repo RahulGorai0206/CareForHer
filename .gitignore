@@ -68,3 +68,4 @@ obj/
 /captures/
 /app/release/baselineProfiles/*
 /.kotlin/errors/
+/.kotlin/sessions/
